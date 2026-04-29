@@ -8,12 +8,12 @@
     </div>
         <div>
         <h2 class="text-lg font-bold mb-2">Profil</h2>
-        <p class="text-sm text-gray-400">Platform ini untuk saling membantu masyarakat satu sama lain
+        <p class="text-sm text-gray-400">Lahir dari kepedulian terhadap sesama, kami hadir untuk memastikan bahwa setiap bantuan yang diberikan dapat sampai ke tangan yang tepa
         </p>
     </div>
         <div>
         <h2 class="text-lg font-bold mb-2">Kontak</h2>
-        <p class="text-sm text-gray-400">NO:+165236125351253
+        <p class="text-sm text-gray-400">No:+62 754-543-687
         </p>
     </div>
 
