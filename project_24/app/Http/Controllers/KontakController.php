@@ -8,6 +8,6 @@ class KontakController extends Controller
 {
     public function index()
     {
-        return view('Kontak');
+        return view('kontak');
     }
 }
