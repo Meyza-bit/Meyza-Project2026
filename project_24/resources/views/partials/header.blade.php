@@ -6,7 +6,7 @@
             <a href="/" class="text-gray-700 hover:text-green-600">Home</a>
             <a href="/Profil" class="text-gray-700 hover:text-green-600">Profil</a>
             <a href="/Kontak" class="text-gray-700 hover:text-green-600">Kontak</a>
+            <a href="{{ route('documentation_files.index') }}" class="text-gray-700 hover:text-green-600">Dokumentasi</a>
         </nav>
-
-        <a href="/donasi" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-400">Donasi Sekarang</a>
+        <a href="/donation/create" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-400">Donasi Sekarang</a>
     </div> </header>

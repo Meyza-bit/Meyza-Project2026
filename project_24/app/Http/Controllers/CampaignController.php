@@ -2,55 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Campaign;
 use Illuminate\Http\Request;
+use App\Models\Campaign;
 
 class CampaignController extends Controller
 {
-    // Menampilkan daftar semua campaign
     public function index()
     {
-        $campaigns = Campaign::all();
-        return view('campaign.index', compact('campaigns'));
+        $campaigns = Campaign::with('categories')->get();
+        return view('campaigns.index', compact('campaigns'));
     }
 
-    // Menampilkan form untuk membuat campaign baru
     public function create()
     {
-        return view('campaign.create');
+        return view('Campaign.create');
     }
 
-    // Menyimpan data campaign baru ke database
     public function store(Request $request)
     {
-        Campaign::create($request->all());
+        $campaign = Campaign::create($request->all());
+
+        $campaign->account()->create([
+            'bank_name'      => $request->bank_name,
+            'account_number' => $request->account_number,
+            'account_holder' => $request->account_holder,
+        ]);
+
+        $campaign->categories()->attach($request->categories);
+
         return redirect('/campaign')->with('success', 'Data berhasil ditambahkan');
-    }
-
-    // Menampilkan form edit untuk campaign tertentu
-    public function edit($id)
-    {
-        $campaign = Campaign::findOrFail($id);
-        return view('campaign.edit', compact('campaign'));
-    }
-
-    // Memperbarui data campaign di database
-    public function update(Request $request, $id)
-    {
-        $campaign = Campaign::findOrFail($id);
-        
-        // Melakukan update data berdasarkan input form
-        $campaign->update($request->all());
-
-        return redirect('/campaign')->with('success', 'Campaign berhasil diperbarui!');
-    }
-
-    // Menghapus data campaign dari database
-    public function destroy($id)
-    {
-        $campaign = Campaign::findOrFail($id);
-        $campaign->delete();
-
-        return redirect('/campaign')->with('success', 'Campaign berhasil dihapus!');
     }
 }
